@@ -3,6 +3,12 @@
 Pingping is a simple Flutter app for scheduling local alerts with tones and
 custom vibration patterns.
 
+## Demo
+
+<p align="center">
+  <img src="docs/media/pingping-demo.gif" alt="Pingping app walkthrough" width="320">
+</p>
+
 ## Features
 
 - Schedule local notifications by date and time
