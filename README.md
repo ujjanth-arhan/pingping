@@ -1,36 +1,48 @@
 # Pingping
 
-A focused Flutter app for scheduling local alerts with an optional system tone
-and configurable vibration bursts. It includes a calendar with alert markers
-and five persisted Material 3 color themes with system, light, and dark modes.
+Pingping is a simple Flutter app for scheduling local alerts with tones and
+custom vibration patterns.
 
-## Structure
+## Features
 
-```text
-lib/
-  core/theme/                         Material 3 theme
-  features/alerts/
-    domain/                           Alert model
-    data/                             Local persistence
-    services/                         Platform notification scheduling
-    presentation/                     Controller, screen, and widgets
-```
+- Schedule local notifications by date and time
+- Configure vibration bursts, duration, and pauses on Android
+- Enable or disable the system notification tone
+- Browse scheduled alerts in a calendar
+- Choose from five Material 3 color themes
+- Follow the system, light, or dark appearance
+- Keep alerts and appearance preferences between launches
 
-## Run
+## Getting started
+
+Install the latest stable [Flutter SDK](https://docs.flutter.dev/get-started/install),
+then run:
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-Use a physical Android or iOS device when testing notifications. Android
-supports the custom burst count, vibration duration, and pause duration. iOS
-only exposes the system notification vibration and does not allow apps to
-define a custom vibration pattern.
+Use a physical Android or iOS device to test notifications.
 
-On Android 12 and newer, the app requests exact-alarm access. If access is not
-granted, it still schedules the alert using Android's inexact idle-safe mode.
-The operating system can delay inexact alerts.
+## Platform notes
 
-The UI follows Flutter's current Material 3 components and date/time picker
-guidance: <https://docs.flutter.dev/ui>.
+- **Android:** Supports custom vibration patterns. Exact alarms require system
+  permission on recent Android versions; alerts may be delayed when permission
+  is not granted.
+- **iOS:** Supports scheduled notifications and tones, but Apple does not allow
+  apps to define custom notification vibration patterns.
+
+## Project structure
+
+```text
+lib/
+  core/theme/            Themes and appearance preferences
+  features/alerts/
+    data/                Local persistence
+    domain/              Alert model
+    presentation/        Screens, widgets, and state
+    services/            Notification scheduling
+```
+
+Built with Flutter and Material 3.
